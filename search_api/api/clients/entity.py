@@ -6,7 +6,7 @@ class ClientModel(BaseModel):
     last_name: str
     email: str
     description: str | None = None
-    social_links: list[str] | None = None
+    social_links: list[str] = []
 
 
 class Document(BaseModel):

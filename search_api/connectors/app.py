@@ -2,11 +2,13 @@ from fastapi import APIRouter, FastAPI
 
 from search_api.api.clients.clients_handler import ClientsHandler
 from search_api.api.clients.documents_handler import ClientDocumentsHandler
+from search_api.connectors.lifespan import SearchApiLifespan
 
 
 class SearchAPI(FastAPI):
-    def __init__(self, user_handler: ClientsHandler, documents_handler: ClientDocumentsHandler) -> None:
-        super().__init__()
+    def __init__(self, lifespan: SearchApiLifespan, user_handler: ClientsHandler, documents_handler: ClientDocumentsHandler) -> None:
+        super().__init__(lifespan=lifespan)
+
         self._user_handler = user_handler
         self._documents_handler = documents_handler
 

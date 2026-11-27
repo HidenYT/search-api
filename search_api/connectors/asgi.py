@@ -1,5 +1,3 @@
-from search_api.connectors.app import SearchAPI
-from search_api.deps import get_container
+from search_api.deps import create_app
 
-container = get_container()
-app = container.resolve(SearchAPI)
+app = create_app()

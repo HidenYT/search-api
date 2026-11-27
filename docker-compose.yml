@@ -4,5 +4,52 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - PYTHONUNBUFFERED=1
+      PYTHONUNBUFFERED: 1
+      SEARCH_API_DB_HOST: db
+      SEARCH_API_DB_PORT: 5432
+      SEARCH_API_DB_USER: postgres
+      SEARCH_API_DB_PASSWORD: postgres
+      SEARCH_API_DB_DB_NAME: default_db
     restart: unless-stopped
+    depends_on:
+      migrations:
+        condition: service_completed_successfully
+
+  db:
+    image: postgres:16
+    container_name: postgres_db
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: default_db
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d default_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  migrations:
+    build: .
+    command: alembic upgrade head
+    environment:
+      SEARCH_API_DB_HOST: db
+      SEARCH_API_DB_PORT: 5432
+      SEARCH_API_DB_USER: postgres
+      SEARCH_API_DB_PASSWORD: postgres
+      SEARCH_API_DB_DB_NAME: default_db
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+volumes:
+  postgres_data:
