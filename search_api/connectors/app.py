@@ -1,0 +1,20 @@
+from fastapi import APIRouter, FastAPI
+
+from search_api.api.clients.clients_handler import ClientsHandler
+from search_api.api.clients.documents_handler import ClientDocumentsHandler
+
+
+class SearchAPI(FastAPI):
+    def __init__(self, user_handler: ClientsHandler, documents_handler: ClientDocumentsHandler) -> None:
+        super().__init__()
+        self._user_handler = user_handler
+        self._documents_handler = documents_handler
+
+        self.include_router(self._get_clients_router())
+        
+
+    def _get_clients_router(self) -> APIRouter:
+        router = APIRouter(prefix="/clients")
+        router.add_api_route("", self._user_handler.create_client, methods=["POST"])
+        router.add_api_route("/{id}/documents", self._documents_handler.add_document, methods=["POST"])
+        return router
