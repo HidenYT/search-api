@@ -1,9 +1,8 @@
 import pytest
-from sqlalchemy import select
-
 from search_api.db.core.entities import Client as DBClient
 from search_api.storage.client.model import CreateClientRequest
 from search_api.storage.client.storage import ClientStorage
+from sqlalchemy import select
 
 
 @pytest.fixture
