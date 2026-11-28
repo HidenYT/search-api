@@ -11,7 +11,7 @@ class SubstrSearcher(ISearcher):
         self._query_builder = query_builder
 
     async def search(self, request: SearchRequest) -> list[SearchResult]:
-        query = self._query_builder.build(request.text)
+        query = self._query_builder.build(request.text.lower())
         async with get_session() as session:
             result = await session.execute(query)
         return [
