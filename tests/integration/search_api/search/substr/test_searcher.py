@@ -1,5 +1,4 @@
 import pytest
-
 from search_api.search.model import SearchEntityType, SearchRequest
 from search_api.search.substr.query_builder import MatchSearchQueryBuilder
 from search_api.search.substr.searcher import SubstrSearcher

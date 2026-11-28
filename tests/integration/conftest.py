@@ -7,14 +7,14 @@ import pytest
 import pytest_asyncio
 from qdrant_client import AsyncQdrantClient
 from qdrant_client.models import Distance, VectorParams
-from sqlalchemy import delete, insert, text
-from sqlalchemy.ext.asyncio import create_async_engine
-
 from search_api.db.core.config import DBSettings
-from search_api.db.core.entities import Base, Client as DBClient, Document as DBDocument
+from search_api.db.core.entities import Base
+from search_api.db.core.entities import Client as DBClient
 from search_api.db.core.session import LocalAsyncSession
 from search_api.db.core.utils import close_db, get_session, init_db
 from search_api.db.vector.qdrant.config import QdrantSettings
+from sqlalchemy import delete, insert, text
+from sqlalchemy.ext.asyncio import create_async_engine
 
 if sys.platform == "win32":
     asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())

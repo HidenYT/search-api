@@ -1,5 +1,4 @@
 import pytest
-
 from search_api.entity import SearchEntityType
 from search_api.search.model import SearchRequest
 
