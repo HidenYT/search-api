@@ -3,17 +3,21 @@ import sys
 from collections.abc import AsyncGenerator
 from uuid import uuid4
 
+import pytest
 import pytest_asyncio
+from qdrant_client import AsyncQdrantClient
+from qdrant_client.models import Distance, VectorParams
 from sqlalchemy import delete, insert, text
 from sqlalchemy.ext.asyncio import create_async_engine
 
+from search_api.db.core.config import DBSettings
+from search_api.db.core.entities import Base, Client as DBClient, Document as DBDocument
+from search_api.db.core.session import LocalAsyncSession
+from search_api.db.core.utils import close_db, get_session, init_db
+from search_api.db.vector.qdrant.config import QdrantSettings
+
 if sys.platform == "win32":
     asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
-
-from search_api.db.core.config import DBSettings  # noqa: E402
-from search_api.db.core.entities import Base, Client as DBClient  # noqa: E402
-from search_api.db.core.session import LocalAsyncSession  # noqa: E402
-from search_api.db.core.utils import close_db, get_session, init_db  # noqa: E402
 
 TEST_DB_NAME = "test_db"
 
@@ -43,8 +47,10 @@ async def db_session() -> AsyncGenerator:
 
     async with get_session() as session:
         yield session
-        await session.execute(delete(DBClient))
         await session.commit()
+
+    async with engine.begin() as connection:
+        await connection.run_sync(Base.metadata.drop_all)
 
     await close_db()
 
@@ -88,3 +94,32 @@ async def delete_client(db_session):
         await db_session.commit()
 
     return _delete
+
+
+@pytest.fixture
+def qdrant_settings() -> QdrantSettings:
+    settings = QdrantSettings(collection=TEST_DB_NAME, vector_sz=3)
+    return settings
+
+
+@pytest_asyncio.fixture
+async def qdrant_client(qdrant_settings: QdrantSettings) -> AsyncGenerator:
+    client = AsyncQdrantClient(url=qdrant_settings.url)
+    yield client
+    await client.close()
+
+
+@pytest_asyncio.fixture
+async def ensure_qdrant_collection(qdrant_client: AsyncQdrantClient, qdrant_settings: QdrantSettings):
+    collections = await qdrant_client.get_collections()
+    exists = any(c.name == qdrant_settings.collection for c in collections.collections)
+    if not exists:
+        await qdrant_client.create_collection(
+            collection_name=qdrant_settings.collection,
+            vectors_config=VectorParams(
+                size=qdrant_settings.vector_sz,
+                distance=Distance.COSINE,
+            ),
+        )
+    yield
+    await qdrant_client.delete_collection(collection_name=qdrant_settings.collection)
