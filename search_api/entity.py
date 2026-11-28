@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 from enum import StrEnum
 
@@ -9,8 +9,8 @@ class Client:
     first_name: str
     last_name: str
     email: str
-    description: str | None = None
-    social_links: list[str] = []
+    description: str | None = field(default=None)
+    social_links: list[str] = field(default_factory=list)
 
 
 @dataclass

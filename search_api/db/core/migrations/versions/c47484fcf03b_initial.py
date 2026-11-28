@@ -1,8 +1,8 @@
 """Initial
 
-Revision ID: 31aede0718ef
+Revision ID: c47484fcf03b
 Revises: 
-Create Date: 2026-11-28 14:17:37.123294
+Create Date: 2026-11-28 16:09:16.840095
 
 """
 from typing import Sequence, Union
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision: str = '31aede0718ef'
+revision: str = 'c47484fcf03b'
 down_revision: Union[str, Sequence[str], None] = None
 
 
@@ -25,13 +25,14 @@ def upgrade() -> None:
     sa.Column('last_name', sa.String(length=255), nullable=False),
     sa.Column('email', sa.String(length=255), nullable=False),
     sa.Column('description', sa.Text(), nullable=True),
-    sa.Column('social_links', sa.JSON(), nullable=True),
+    sa.Column('social_links', sa.JSON(), nullable=False),
     sa.PrimaryKeyConstraint('id'),
     sa.UniqueConstraint('email')
     )
     op.create_table('documents',
     sa.Column('id', sa.String(), nullable=False),
     sa.Column('title', sa.String(length=255), nullable=False),
+    sa.Column('content', sa.Text(), nullable=False),
     sa.Column('created_at', sa.DateTime(), nullable=False),
     sa.Column('client_id', sa.String(), nullable=False),
     sa.ForeignKeyConstraint(['client_id'], ['clients.id'], ),

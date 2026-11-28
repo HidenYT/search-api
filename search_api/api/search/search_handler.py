@@ -1,9 +1,9 @@
-from search_api.search.substr.searcher import SubstrSearcher
+from search_api.search.abstract import ISearcher
 from search_api.search.model import SearchRequest, SearchResult
 
 
 class SearchHandler:
-    def __init__(self, searcher: SubstrSearcher) -> None:
+    def __init__(self, searcher: ISearcher) -> None:
         self._searcher = searcher
 
     async def search(self, q: str) -> list[SearchResult]:

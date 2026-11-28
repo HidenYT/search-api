@@ -1,0 +1,2 @@
+class CreateEntityError(Exception):
+    pass

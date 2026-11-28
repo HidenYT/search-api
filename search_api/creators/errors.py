@@ -1,2 +1,0 @@
-class EntityCreationError(Exception):
-    pass
