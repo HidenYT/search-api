@@ -1,4 +1,6 @@
 
+import asyncio
+
 from qdrant_client import AsyncQdrantClient
 from qdrant_client.models import PointStruct
 from sqlalchemy import select
@@ -22,6 +24,7 @@ class DocumentStorage(IDocumentStorage):
 
     async def create_document(self, request: CreateDocumentRequest) -> Document:
         db_document = DBDocument(client_id=request.client_id, title=request.title, content=request.content)
+        embed_task = asyncio.create_task(self._embedder.embed([request.content]))
         try:
             async with get_session() as session:
                 session.add(db_document)
@@ -29,8 +32,7 @@ class DocumentStorage(IDocumentStorage):
                 await session.refresh(db_document)
         except IntegrityError as e:
             raise CreateEntityError from e
-        embeddings = await self._embedder.embed([request.content])
-        embedding = embeddings[0]
+        embedding = (await embed_task)[0]
         await self._qdrant_client.upsert(
             collection_name=self._qdrant_settings.collection,
             points=[PointStruct(id=db_document.id, vector=embedding)]
