@@ -2,9 +2,9 @@ from typing import TYPE_CHECKING
 
 from ollama import AsyncClient as OllamaClient
 from qdrant_client import AsyncQdrantClient
-
 from search_api.db.core.config import DBSettings
 from search_api.db.core.utils import close_db, init_db
+
 if TYPE_CHECKING:
     from search_api.connectors.app import SearchAPI
 

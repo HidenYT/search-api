@@ -1,5 +1,4 @@
 from fastapi import APIRouter, FastAPI
-
 from search_api.api.clients.clients_handler import ClientsHandler
 from search_api.api.clients.documents_handler import ClientDocumentsHandler
 from search_api.api.search.search_handler import SearchHandler

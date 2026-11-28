@@ -1,20 +1,17 @@
-import asyncio
 
 from qdrant_client import AsyncQdrantClient
 from qdrant_client.models import PointStruct
-
-from search_api.db.vector.qdrant.config import QdrantSettings
-from search_api.llm.abstract import IEmbedder
-from search_api.storage.errors import CreateEntityError
-from search_api.db.core.entities import Document as DBDocument
-from search_api.db.core.utils import get_session
-from search_api.entity import Document
-
-from search_api.storage.document.abstract import IDocumentStorage
-from search_api.storage.document.model import CreateDocumentRequest
-
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
+
+from search_api.db.core.entities import Document as DBDocument
+from search_api.db.core.utils import get_session
+from search_api.db.vector.qdrant.config import QdrantSettings
+from search_api.entity import Document
+from search_api.llm.abstract import IEmbedder
+from search_api.storage.document.abstract import IDocumentStorage
+from search_api.storage.document.model import CreateDocumentRequest
+from search_api.storage.errors import CreateEntityError
 
 
 class DocumentStorage(IDocumentStorage):

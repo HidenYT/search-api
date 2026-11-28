@@ -3,10 +3,10 @@ from http.client import BAD_REQUEST
 from fastapi import Response
 from fastapi.responses import JSONResponse
 
-from search_api.storage.client.abstract import IClientStorage
 from search_api.api.clients.model import ClientRequest, ClientResponse
-from search_api.storage.errors import CreateEntityError
+from search_api.storage.client.abstract import IClientStorage
 from search_api.storage.client.model import CreateClientRequest
+from search_api.storage.errors import CreateEntityError
 
 
 class ClientsHandler:

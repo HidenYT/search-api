@@ -1,10 +1,9 @@
-from search_api.llm.ollama.settings import OllamaSettings
-from search_api.llm.abstract import IEmbedder
+from typing import Sequence
 
 from ollama import AsyncClient
 
-
-from typing import Sequence
+from search_api.llm.abstract import IEmbedder
+from search_api.llm.ollama.settings import OllamaSettings
 
 
 class OllamaEmbedder(IEmbedder):
@@ -13,7 +12,7 @@ class OllamaEmbedder(IEmbedder):
         self._model = settings.embedder_model
         self._keep_alive = settings.keep_alive
 
-    async def embed(self, texts: list[str]) -> Sequence[Sequence[float]]:
+    async def embed(self, texts: Sequence[str]) -> Sequence[Sequence[float]]:
         if not texts:
             return []
 

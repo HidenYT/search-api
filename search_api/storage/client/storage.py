@@ -1,12 +1,11 @@
+from sqlalchemy.exc import IntegrityError
+
 from search_api.db.core.entities import Client as DBClient
 from search_api.db.core.utils import get_session
 from search_api.entity import Client
 from search_api.storage.client.abstract import IClientStorage
 from search_api.storage.client.model import CreateClientRequest
 from search_api.storage.errors import CreateEntityError
-
-
-from sqlalchemy.exc import IntegrityError
 
 
 class ClientStorage(IClientStorage):

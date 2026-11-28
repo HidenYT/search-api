@@ -7,7 +7,6 @@ from search_api.api.clients.model import DocumentRequest, DocumentResponse
 from search_api.storage.document.abstract import IDocumentStorage
 from search_api.storage.document.model import CreateDocumentRequest
 from search_api.storage.errors import CreateEntityError
-from search_api.entity import Document
 
 
 class ClientDocumentsHandler:

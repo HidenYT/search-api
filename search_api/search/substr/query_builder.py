@@ -1,4 +1,4 @@
-from sqlalchemy import Select, select, or_, func, String
+from sqlalchemy import Select, String, func, or_, select
 
 from search_api.db.core.entities import Client
 from search_api.search.substr.abstract import IMatchSearchQueryBuilder

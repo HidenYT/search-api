@@ -5,8 +5,8 @@ from search_api.entity import SearchEntityType
 from search_api.llm.abstract import IEmbedder
 from search_api.search.abstract import ISearcher
 from search_api.search.model import SearchRequest, SearchResult
-from search_api.storage.document.abstract import IDocumentStorage
 from search_api.search.semantic.settings import SemanticSearcherSettings
+from search_api.storage.document.abstract import IDocumentStorage
 
 
 class SemanticSearcher(ISearcher):
@@ -33,7 +33,7 @@ class SemanticSearcher(ISearcher):
 
         search_response = await self._qdrant_client.query_points(
             collection_name=self._qdrant_settings.collection,
-            query=embedding,
+            query=embedding,  # type: ignore[arg-type]
         )
 
         filtered_points = [

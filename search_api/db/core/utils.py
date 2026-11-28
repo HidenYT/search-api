@@ -2,13 +2,13 @@ from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 
 from sqlalchemy.ext.asyncio import (
+    AsyncEngine,
     AsyncSession,
     create_async_engine,
 )
 
-from search_api.db.core.session import LocalAsyncSession
 from search_api.db.core.config import DBSettings
-from sqlalchemy.ext.asyncio import AsyncEngine
+from search_api.db.core.session import LocalAsyncSession
 
 
 def init_db(settings: DBSettings) -> None:
@@ -18,7 +18,7 @@ def init_db(settings: DBSettings) -> None:
 
 
 async def close_db() -> None:
-    engine: AsyncEngine = LocalAsyncSession.kw.get("bind")
+    engine: AsyncEngine = LocalAsyncSession.kw.get("bind")  # type: ignore[assignment]
     if engine is not None:
         await engine.dispose()
 

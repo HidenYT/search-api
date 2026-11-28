@@ -29,3 +29,37 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["search_api"]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.11.0",
+    "ruff>=0.9.0",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+src = ["search_api", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+fixable = ["ALL"]
+unfixable = []
+ignore = ["E501"]
+
+[tool.ruff.format]
+preview = false
+
+[tool.mypy]
+python_version = "3.13"
+warn_return_any = true
+warn_unused_ignores = true
+check_untyped_defs = true
+disallow_any_generics = false
+plugins = ["pydantic.mypy"]
+exclude = [
+    ".venv",
+    ".git",
+    "__pycache__",
+    "tests",
+]

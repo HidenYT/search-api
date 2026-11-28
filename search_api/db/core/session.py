@@ -3,5 +3,4 @@ from sqlalchemy.ext.asyncio import (
     async_sessionmaker,
 )
 
-
 LocalAsyncSession = async_sessionmaker[AsyncSession]()

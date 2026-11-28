@@ -1,7 +1,9 @@
 import asyncio
 import sys
+
 from granian import Granian, loops
 from granian.constants import Interfaces
+
 
 @loops.register('auto')
 def build_loop():

@@ -2,8 +2,8 @@ from search_api.db.core.entities import Client as DBClient
 from search_api.db.core.utils import get_session
 from search_api.entity import Client
 from search_api.search.abstract import ISearcher
-from search_api.search.substr.abstract import IMatchSearchQueryBuilder
 from search_api.search.model import SearchEntityType, SearchRequest, SearchResult
+from search_api.search.substr.abstract import IMatchSearchQueryBuilder
 
 
 class SubstrSearcher(ISearcher):
@@ -23,7 +23,7 @@ class SubstrSearcher(ISearcher):
                     last_name=client.last_name,
                     email=client.email,
                     description=client.description,
-                    social_links=client.social_links,        
+                    social_links=client.social_links,
                 )
             )
             for client in result.scalars().all()

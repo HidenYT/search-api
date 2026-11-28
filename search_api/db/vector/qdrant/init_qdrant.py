@@ -1,9 +1,7 @@
 
-import asyncio
-import os
 import logging
 
-from qdrant_client import AsyncQdrantClient, QdrantClient, models
+from qdrant_client import QdrantClient, models
 
 from search_api.db.vector.qdrant.config import QdrantSettings
 

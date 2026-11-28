@@ -1,22 +1,22 @@
 from ollama import AsyncClient as OllamaClient
 from qdrant_client import AsyncQdrantClient
 
-from search_api.db.vector.qdrant.config import QdrantSettings
-from search_api.llm.ollama.embedder import OllamaEmbedder
-from search_api.llm.ollama.settings import OllamaSettings
-from search_api.storage.client.storage import ClientStorage
 from search_api.api.clients.clients_handler import ClientsHandler
-from search_api.storage.document.storage import DocumentStorage
 from search_api.api.clients.documents_handler import ClientDocumentsHandler
 from search_api.api.search.search_handler import SearchHandler
 from search_api.connectors.app import SearchAPI
 from search_api.connectors.lifespan import SearchApiLifespan
 from search_api.db.core.config import DBSettings
+from search_api.db.vector.qdrant.config import QdrantSettings
+from search_api.llm.ollama.embedder import OllamaEmbedder
+from search_api.llm.ollama.settings import OllamaSettings
 from search_api.search.merged.searcher import MergedSearcher
 from search_api.search.semantic.searcher import SemanticSearcher
 from search_api.search.semantic.settings import SemanticSearcherSettings
 from search_api.search.substr.query_builder import MatchSearchQueryBuilder
 from search_api.search.substr.searcher import SubstrSearcher
+from search_api.storage.client.storage import ClientStorage
+from search_api.storage.document.storage import DocumentStorage
 
 
 def create_app() -> SearchAPI:
