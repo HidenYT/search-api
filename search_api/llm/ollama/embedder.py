@@ -25,6 +25,3 @@ class OllamaEmbedder(IEmbedder):
         )
 
         return response.embeddings
-
-    async def close(self):
-        await self._client.close()

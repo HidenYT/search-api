@@ -21,7 +21,6 @@ from search_api.search.substr.searcher import SubstrSearcher
 
 def create_app() -> SearchAPI:
     db_settings = DBSettings()
-    lifespan = SearchApiLifespan(db_settings)
     client_creator = ClientStorage()
     user_handler = ClientsHandler(client_storage=client_creator)
 
@@ -55,6 +54,12 @@ def create_app() -> SearchAPI:
 
     merged_searcher = MergedSearcher(semantic_searcher, substr_searcher)
     search_handler = SearchHandler(searcher=merged_searcher)
+
+    lifespan = SearchApiLifespan(
+        db_settings=db_settings,
+        ollama_client=ollama_client,
+        qdrant_client=qdrant_client,
+    )
     return SearchAPI(
         lifespan=lifespan,
         user_handler=user_handler,
