@@ -14,12 +14,12 @@ services:
       OLLAMA_URL: http://ollama:11434
     restart: unless-stopped
     depends_on:
-      migrations:
-        condition: service_completed_successfully
-      qdrant-init:
-        condition: service_completed_successfully
-      ollama-init:
-        condition: service_completed_successfully
+      db:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+      ollama:
+        condition: service_healthy
 
   db:
     image: postgres:16
@@ -43,20 +43,6 @@ services:
       timeout: 5s
       retries: 5
 
-  migrations:
-    build: .
-    command: alembic upgrade head
-    environment:
-      SEARCH_API_DB_HOST: db
-      SEARCH_API_DB_PORT: 5432
-      SEARCH_API_DB_USER: postgres
-      SEARCH_API_DB_PASSWORD: postgres
-      SEARCH_API_DB_DB_NAME: default_db
-    depends_on:
-      db:
-        condition: service_healthy
-    restart: "no"
-  
   qdrant:
     image: qdrant/qdrant:latest
     container_name: qdrant
@@ -74,17 +60,6 @@ services:
       timeout: 3s
       retries: 20
       start_period: 10s
-
-  qdrant-init:
-    build: .
-    container_name: qdrant-init
-    command: python -m search_api.db.vector.qdrant.init_qdrant
-    environment:
-      QDRANT_DB_URL: http://qdrant:6333
-    depends_on:
-      qdrant:
-        condition: service_healthy
-    restart: "no"
 
   ollama:
     image: ollama/ollama:latest
@@ -109,19 +84,6 @@ services:
             - driver: nvidia
               count: all
               capabilities: [gpu]
-
-  ollama-init:
-    image: ollama/ollama:latest
-    environment:
-      OLLAMA_HOST: http://ollama:11434
-    entrypoint: ["/bin/sh", "-c"]
-    command:
-      - |
-        ollama pull qwen3-embedding:0.6b
-    depends_on:
-      ollama:
-        condition: service_healthy
-    restart: "no"
 
 volumes:
   postgres_data:
