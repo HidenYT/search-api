@@ -20,7 +20,7 @@ call .venv\Scripts\activate.bat || (echo ERROR: failed to activate .venv && exit
 %UV% sync --frozen || (echo ERROR: uv sync --frozen failed && exit /b 1)
 
 echo [2/6] Starting containers: api, db, qdrant, ollama
-%DOCKER% up -d
+%DOCKER% up -d --build
 if errorlevel 1 (
     echo ERROR: docker compose up failed
     exit /b 1

@@ -23,7 +23,7 @@ source .venv/bin/activate
 $UV sync --frozen || { echo "ERROR: uv sync --frozen failed"; exit 1; }
 
 echo "[2/6] Starting containers: api, db, qdrant, ollama"
-$DOCKER up -d
+$DOCKER up -d --build
 
 echo "[3/6] Running SQL migrations (alembic upgrade head)"
 $UV run alembic upgrade head || { echo "ERROR: migrations failed"; exit 1; }
