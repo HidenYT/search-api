@@ -165,3 +165,160 @@ class TestSubstrSearcher:
         assert results[0].entity.first_name == "Jane"
         assert results[0].entity.last_name == "Smith"
         assert results[0].entity.email == "jane.smith@example.com"
+
+    async def test_percent_sign_is_treated_as_literal(self, insert_client, searcher):
+        await insert_client(
+            first_name="Ivan",
+            last_name="Petrov",
+            email="ivan.petrov@example.com",
+            description="100% ready",
+            social_links=[],
+        )
+        await insert_client(
+            first_name="Petr",
+            last_name="Ivanov",
+            email="petr.ivanov@example.com",
+            description="Almost ready",
+            social_links=[],
+        )
+
+        results = await _search(searcher, "100%")
+
+        assert len(results) == 1
+        assert results[0].entity.first_name == "Ivan"
+        assert results[0].entity.description == "100% ready"
+
+    async def test_percent_sign_query_does_not_match_everything(
+        self, insert_client, searcher
+    ):
+        await insert_client(
+            first_name="Ivan",
+            last_name="Petrov",
+            email="ivan@example.com",
+            description="Developer",
+            social_links=[],
+        )
+        await insert_client(
+            first_name="Petr",
+            last_name="Ivanov",
+            email="petr@example.com",
+            description="Designer",
+            social_links=[],
+        )
+
+        results = await _search(searcher, "%")
+
+        assert len(results) == 0
+
+    async def test_underscore_is_treated_as_literal(self, insert_client, searcher):
+        await insert_client(
+            first_name="John",
+            last_name="Doe",
+            email="john_doe@example.com",
+            description="User profile",
+            social_links=[],
+        )
+        await insert_client(
+            first_name="Jane",
+            last_name="Smith",
+            email="jane.smith@example.com",
+            description="Admin profile",
+            social_links=[],
+        )
+
+        results = await _search(searcher, "john_doe")
+
+        assert len(results) == 1
+        assert results[0].entity.first_name == "John"
+        assert results[0].entity.email == "john_doe@example.com"
+
+    async def test_underscore_query_does_not_match_any_character(
+        self, insert_client, searcher
+    ):
+        await insert_client(
+            first_name="John",
+            last_name="Doe",
+            email="john@example.com",
+            description="Developer",
+            social_links=[],
+        )
+        await insert_client(
+            first_name="Jane",
+            last_name="Smith",
+            email="jane@example.com",
+            description="Designer",
+            social_links=[],
+        )
+
+        results = await _search(searcher, "_")
+
+        assert len(results) == 0
+
+    async def test_backslash_is_treated_as_literal(self, insert_client, searcher):
+        await insert_client(
+            first_name="Ivan",
+            last_name="Petrov",
+            email="ivan@example.com",
+            description="Path: C:\\Users\\Ivan",
+            social_links=[],
+        )
+        await insert_client(
+            first_name="Petr",
+            last_name="Ivanov",
+            email="petr@example.com",
+            description="No backslash here",
+            social_links=[],
+        )
+
+        results = await _search(searcher, "\\Users\\")
+
+        assert len(results) == 1
+        assert results[0].entity.first_name == "Ivan"
+
+    async def test_combined_special_characters_are_escaped(
+        self, insert_client, searcher
+    ):
+        await insert_client(
+            first_name="Test",
+            last_name="User",
+            email="test@example.com",
+            description="100%_done\\ok",
+            social_links=[],
+        )
+        await insert_client(
+            first_name="Other",
+            last_name="User",
+            email="other@example.com",
+            description="Not matching",
+            social_links=[],
+        )
+
+        results = await _search(searcher, "100%_done\\ok")
+
+        assert len(results) == 1
+        assert results[0].entity.first_name == "Test"
+        assert results[0].entity.description == "100%_done\\ok"
+
+    async def test_special_char_in_social_links_is_escaped(
+        self, insert_client, searcher
+    ):
+        await insert_client(
+            first_name="Olga",
+            last_name="Kuznetsova",
+            email="olga@example.com",
+            description="Manager",
+            social_links=["tg://user_olga", "100%discount"],
+        )
+        await insert_client(
+            first_name="Petr",
+            last_name="Ivanov",
+            email="petr@example.com",
+            description="Developer",
+            social_links=["wa.com/petr"],
+        )
+
+        results = await _search(searcher, "100%")
+
+        assert len(results) == 1
+        assert results[0].entity.first_name == "Olga"
+        assert "100%discount" in results[0].entity.social_links
