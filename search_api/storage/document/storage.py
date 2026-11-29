@@ -63,6 +63,6 @@ class DocumentStorage(IDocumentStorage):
             ids=ids,
         )
         return [
-            Document(id=str(point.id), **point.payload)
+            Document(id=str(point.id), **point.payload)  # type: ignore[arg-type]
             for point in points
         ]
