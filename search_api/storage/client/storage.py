@@ -5,7 +5,7 @@ from search_api.db.core.utils import get_session
 from search_api.entity import Client
 from search_api.storage.client.abstract import IClientStorage
 from search_api.storage.client.model import CreateClientRequest
-from search_api.storage.errors import CreateEntityError
+from search_api.storage.errors import EntityIntegrityError
 
 
 class ClientStorage(IClientStorage):
@@ -17,5 +17,5 @@ class ClientStorage(IClientStorage):
                 await session.commit()
                 await session.refresh(db_client)
         except IntegrityError as e:
-            raise CreateEntityError from e
+            raise EntityIntegrityError from e
         return Client(id=db_client.id, **request.__dict__)

@@ -1,11 +1,25 @@
 import pytest
 from search_api.storage.document.model import CreateDocumentRequest
-from search_api.storage.errors import CreateEntityError
+from search_api.storage.errors import EntityIntegrityError
 
 
 @pytest.mark.asyncio
 @pytest.mark.usefixtures("ensure_qdrant_collection")
 class TestDocumentStorage:
+    @pytest.mark.usefixtures("db_session")
+    async def test_create_document_client_not_found(
+        self,
+        document_storage,
+    ) -> None:
+        request = CreateDocumentRequest(
+            client_id="non-existent-client",
+            title="Test Doc",
+            content="Hello world",
+        )
+
+        with pytest.raises(EntityIntegrityError):
+            await document_storage.create_document(request)
+
     async def test_create_document_persists_in_qdrant(
         self,
         document_storage,

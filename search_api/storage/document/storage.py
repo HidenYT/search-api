@@ -13,7 +13,7 @@ from search_api.entity import Document
 from search_api.llm.abstract import IEmbedder
 from search_api.storage.document.abstract import IDocumentStorage
 from search_api.storage.document.model import CreateDocumentRequest
-from search_api.storage.errors import CreateEntityError
+from search_api.storage.errors import EntityCreationError, EntityIntegrityError
 
 
 class DocumentStorage(IDocumentStorage):
@@ -28,9 +28,13 @@ class DocumentStorage(IDocumentStorage):
                 select(DBClient).where(DBClient.id == request.client_id)
             )
             if result.scalar() is None:
-                raise CreateEntityError
+                raise EntityIntegrityError("No client found with such client_id")
 
-        embedding = (await self._embedder.embed([request.content]))[0]
+        try:
+            embedding = (await self._embedder.embed([request.content]))[0]
+        except Exception as e:
+            raise EntityCreationError from e
+
         point_id = self._make_point_id()
         payload = DocumentPayload(client_id=request.client_id, title=request.title, content=request.content)
         payload_dict = payload.model_dump()
@@ -46,7 +50,7 @@ class DocumentStorage(IDocumentStorage):
                 ]
             )
         except Exception as e:
-            raise CreateEntityError from e
+            raise EntityCreationError from e
 
         return Document(id=point_id, **payload_dict)
 
