@@ -19,7 +19,7 @@ class MergedSearcher(ISearcher):
         merged_results: list[SearchResult] = []
         for results in results_per_searcher:
             if isinstance(results, BaseException):
-                logger.exception("Searcher raised an exception, skipping its results")
+                logger.error("Searcher raised an exception, skipping its results", exc_info=results)
                 continue
             merged_results.extend(results)
         return merged_results
