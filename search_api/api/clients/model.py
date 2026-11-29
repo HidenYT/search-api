@@ -1,12 +1,12 @@
 from datetime import datetime
 
-from pydantic import BaseModel
+from pydantic import BaseModel, EmailStr, Field
 
 
 class ClientRequest(BaseModel):
-    first_name: str
-    last_name: str
-    email: str
+    first_name: str = Field(min_length=1, max_length=255)
+    last_name: str = Field(min_length=1, max_length=255)
+    email: EmailStr = Field(max_length=255)
     description: str | None = None
     social_links: list[str] = []
 
@@ -21,8 +21,8 @@ class ClientResponse(BaseModel):
 
 
 class DocumentRequest(BaseModel):
-    title: str
-    content: str
+    title: str = Field(min_length=1, max_length=255)
+    content: str = Field(min_length=1)
 
 
 class DocumentResponse(BaseModel):

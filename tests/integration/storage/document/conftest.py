@@ -1,5 +1,4 @@
 import pytest
-import pytest_asyncio
 from qdrant_client import AsyncQdrantClient
 from search_api.db.vector.qdrant.config import QdrantSettings
 from search_api.llm.abstract import IEmbedder
