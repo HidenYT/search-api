@@ -15,6 +15,7 @@ Search results combine matches from both sources into one list, where every resu
 
 ## Setup
 
+### General
 Start the project with the setup script for your operating system:
 
 | System | Script |
@@ -38,6 +39,12 @@ When the script finishes, the API is available at `http://localhost:8000`. Inter
 5. Creates the Qdrant collection used for document search.
 6. Pulls the Ollama embedding model `qwen3-embedding:0.6b`.
 </details>
+
+### For development
+In order to use dev deps, you will need to run
+```bash
+uv sync --group dev
+```
 
 ## Tech stack
 
