@@ -6,7 +6,7 @@ from search_api.search.substr.abstract import IMatchSearchQueryBuilder
 
 class MatchSearchQueryBuilder(IMatchSearchQueryBuilder[Client]):
     def build(self, text: str) -> Select[Client]:
-        
+
         return select(Client).where(
             or_(
                 Client.first_name.icontains(text, autoescape=True),
