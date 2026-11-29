@@ -3,7 +3,7 @@ from http.client import BAD_REQUEST
 from fastapi import HTTPException, Response
 from fastapi.responses import JSONResponse
 
-from search_api.api.clients.model import ClientRequest, ClientResponse
+from search_api.api.model import ClientRequest, ClientResponse
 from search_api.storage.client.abstract import IClientStorage
 from search_api.storage.client.model import CreateClientRequest
 from search_api.storage.errors import EntityIntegrityError

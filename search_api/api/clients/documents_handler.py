@@ -3,7 +3,7 @@ from http.client import BAD_REQUEST, INTERNAL_SERVER_ERROR
 from fastapi import HTTPException, Response
 from fastapi.responses import JSONResponse
 
-from search_api.api.clients.model import DocumentRequest, DocumentResponse
+from search_api.api.model import DocumentRequest, DocumentResponse
 from search_api.storage.document.abstract import IDocumentStorage
 from search_api.storage.document.model import CreateDocumentRequest
 from search_api.storage.errors import EntityCreationError, EntityIntegrityError
