@@ -1,4 +1,5 @@
 
+import logging
 from uuid import uuid4
 
 from qdrant_client import AsyncQdrantClient
@@ -15,6 +16,7 @@ from search_api.storage.document.abstract import IDocumentStorage
 from search_api.storage.document.model import CreateDocumentRequest
 from search_api.storage.errors import EntityCreationError, EntityIntegrityError
 
+logger = logging.getLogger(__name__)
 
 class DocumentStorage(IDocumentStorage):
     def __init__(self, qdrant_client: AsyncQdrantClient, qdrant_settings: QdrantSettings, embedder: IEmbedder) -> None:
@@ -52,6 +54,7 @@ class DocumentStorage(IDocumentStorage):
         except Exception:
             raise EntityCreationError("Vector db error")
 
+        logger.info("Created document with id %s", point_id)
         return Document(id=point_id, **payload_dict)
 
     def _make_point_id(self) -> str:

@@ -1,3 +1,5 @@
+import logging
+
 from sqlalchemy.exc import IntegrityError
 
 from search_api.db.core.entities import Client as DBClient
@@ -7,6 +9,7 @@ from search_api.storage.client.abstract import IClientStorage
 from search_api.storage.client.model import CreateClientRequest
 from search_api.storage.errors import EntityIntegrityError
 
+logger = logging.getLogger(__name__)
 
 class ClientStorage(IClientStorage):
     async def create_client(self, request: CreateClientRequest) -> Client:
@@ -18,4 +21,5 @@ class ClientStorage(IClientStorage):
                 await session.refresh(db_client)
         except IntegrityError:
             raise EntityIntegrityError("IntegrityError")
+        logger.info("Created client with id %s", db_client.id)
         return Client(id=db_client.id, **request.__dict__)
