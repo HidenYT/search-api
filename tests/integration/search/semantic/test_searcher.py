@@ -12,12 +12,9 @@ class TestSemanticSearcher:
         searcher,
         document_storage,
     ):
-        spy = mocker.spy(document_storage, "get_documents_by_ids")
-
         results = await searcher.search(SearchRequest(text="absolutely unknown text"))
 
         assert results == []
-        spy.assert_not_called()
 
     @pytest.mark.parametrize(
         ("texts", "vector"),

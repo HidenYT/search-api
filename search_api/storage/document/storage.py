@@ -59,13 +59,3 @@ class DocumentStorage(IDocumentStorage):
 
     def _make_point_id(self) -> str:
         return str(uuid4())
-
-    async def get_documents_by_ids(self, ids: list[str]) -> list[Document]:
-        points = await self._qdrant_client.retrieve(
-            collection_name=self._qdrant_settings.collection,
-            ids=ids,
-        )
-        return [
-            Document(id=str(point.id), **point.payload)  # type: ignore[arg-type]
-            for point in points
-        ]

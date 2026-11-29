@@ -1,7 +1,7 @@
 from qdrant_client import AsyncQdrantClient
 
 from search_api.db.vector.qdrant.config import QdrantSettings
-from search_api.entity import SearchEntityType
+from search_api.entity import Document, SearchEntityType
 from search_api.llm.abstract import IEmbedder
 from search_api.search.abstract import ISearcher
 from search_api.search.model import SearchRequest, SearchResult
@@ -44,8 +44,7 @@ class SemanticSearcher(ISearcher):
         if not filtered_points:
             return []
 
-        point_ids = [str(point.id) for point in filtered_points]
-        documents = await self._document_storage.get_documents_by_ids(point_ids)
+        documents = [Document(id=point.id, **point.payload) for point in filtered_points]  # type: ignore[arg-type]
 
         return [
             SearchResult(entity_type=SearchEntityType.DOCUMENT, entity=doc)

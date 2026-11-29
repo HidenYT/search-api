@@ -8,7 +8,3 @@ class IDocumentStorage(ABC):
     @abstractmethod
     async def create_document(self, request: CreateDocumentRequest) -> Document:
         pass
-
-    @abstractmethod
-    async def get_documents_by_ids(self, ids: list[str]) -> list[Document]:
-        pass
