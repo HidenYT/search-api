@@ -1,6 +1,6 @@
 from http.client import BAD_REQUEST, INTERNAL_SERVER_ERROR
 
-from fastapi import Response
+from fastapi import HTTPException, Response
 from fastapi.responses import JSONResponse
 
 from search_api.api.clients.model import DocumentRequest, DocumentResponse
@@ -18,8 +18,8 @@ class ClientDocumentsHandler:
         try:
             ent = await self._document_storage.create_document(creator_request)
         except EntityIntegrityError as e:
-            return JSONResponse(status_code=BAD_REQUEST, content={"error": str(e)})
+            raise HTTPException(status_code=BAD_REQUEST, detail=str(e))
         except EntityCreationError as e:
-            return JSONResponse(status_code=INTERNAL_SERVER_ERROR, content={"error": str(e)})
+            raise HTTPException(status_code=INTERNAL_SERVER_ERROR, detail=str(e))
         doc_out = DocumentResponse(**ent.__dict__).model_dump(mode='json')
         return JSONResponse(status_code=201, content=doc_out)

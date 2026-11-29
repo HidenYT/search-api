@@ -1,6 +1,6 @@
 from http.client import BAD_REQUEST
 
-from fastapi import Response
+from fastapi import HTTPException, Response
 from fastapi.responses import JSONResponse
 
 from search_api.api.clients.model import ClientRequest, ClientResponse
@@ -18,6 +18,6 @@ class ClientsHandler:
         try:
             ent = await self._client_creator.create_client(create_request)
         except EntityIntegrityError as e:
-            return JSONResponse(status_code=BAD_REQUEST, content={"error": str(e)})
+            raise HTTPException(status_code=BAD_REQUEST, detail=str(e))
         client_out = ClientResponse(**ent.__dict__).model_dump()
         return JSONResponse(status_code=201, content=client_out)
