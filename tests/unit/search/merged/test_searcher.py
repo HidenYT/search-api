@@ -44,6 +44,11 @@ class BananaSearcher(ISearcher):
         return []
 
 
+class FailingSearcher(ISearcher):
+    async def search(self, request: SearchRequest) -> list[SearchResult]:
+        raise RuntimeError("searcher failed")
+
+
 @pytest.fixture
 def apple_searcher() -> ISearcher:
     return AppleSearcher()
@@ -55,8 +60,20 @@ def banana_searcher() -> ISearcher:
 
 
 @pytest.fixture
+def failing_searcher() -> ISearcher:
+    return FailingSearcher()
+
+
+@pytest.fixture
 def merged_searcher(apple_searcher: ISearcher, banana_searcher: ISearcher) -> MergedSearcher:
     return MergedSearcher(apple_searcher, banana_searcher)
+
+
+@pytest.fixture
+def merged_searcher_with_failure(
+    failing_searcher: ISearcher, banana_searcher: ISearcher
+) -> MergedSearcher:
+    return MergedSearcher(failing_searcher, banana_searcher)
 
 
 @pytest.mark.asyncio
@@ -92,3 +109,21 @@ class TestMergedSearcher:
         entity_types = {r.entity_type for r in results}
         assert SearchEntityType.CLIENT in entity_types
         assert SearchEntityType.DOCUMENT in entity_types
+
+    async def test_returns_results_from_working_searcher_when_one_fails(
+        self, merged_searcher_with_failure: MergedSearcher
+    ) -> None:
+        results = await merged_searcher_with_failure.search(SearchRequest(text="banana"))
+
+        assert len(results) == 1
+        assert results[0].entity_type == SearchEntityType.DOCUMENT
+        assert results[0].entity.title == "Banana document"
+
+    async def test_returns_empty_when_all_searchers_fail(
+        self, failing_searcher: ISearcher
+    ) -> None:
+        searcher = MergedSearcher(failing_searcher, failing_searcher)
+
+        results = await searcher.search(SearchRequest(text="anything"))
+
+        assert results == []

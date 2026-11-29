@@ -1,7 +1,10 @@
 import asyncio
+import logging
 
 from search_api.search.abstract import ISearcher
 from search_api.search.model import SearchRequest, SearchResult
+
+logger = logging.getLogger(__name__)
 
 
 class MergedSearcher(ISearcher):
@@ -10,9 +13,13 @@ class MergedSearcher(ISearcher):
 
     async def search(self, request: SearchRequest) -> list[SearchResult]:
         results_per_searcher = await asyncio.gather(
-            *[searcher.search(request) for searcher in self._searchers]
+            *[searcher.search(request) for searcher in self._searchers],
+            return_exceptions=True,
         )
         merged_results: list[SearchResult] = []
         for results in results_per_searcher:
+            if isinstance(results, BaseException):
+                logger.exception("Searcher raised an exception, skipping its results")
+                continue
             merged_results.extend(results)
         return merged_results
