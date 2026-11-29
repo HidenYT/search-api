@@ -32,8 +32,8 @@ class DocumentStorage(IDocumentStorage):
 
         try:
             embedding = (await self._embedder.embed([request.content]))[0]
-        except Exception as e:
-            raise EntityCreationError from e
+        except Exception:
+            raise EntityCreationError("Embedding error")
 
         point_id = self._make_point_id()
         payload = DocumentPayload(client_id=request.client_id, title=request.title, content=request.content)
@@ -49,8 +49,8 @@ class DocumentStorage(IDocumentStorage):
                     )
                 ]
             )
-        except Exception as e:
-            raise EntityCreationError from e
+        except Exception:
+            raise EntityCreationError("Vector db error")
 
         return Document(id=point_id, **payload_dict)
 

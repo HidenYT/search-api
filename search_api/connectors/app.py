@@ -3,6 +3,7 @@ from search_api.api.clients.clients_handler import ClientsHandler
 from search_api.api.clients.documents_handler import ClientDocumentsHandler
 from search_api.api.search.search_handler import SearchHandler
 from search_api.connectors.lifespan import SearchApiLifespan
+from search_api.connectors.logging_middleware import RequestLoggingMiddleware
 
 
 class SearchAPI(FastAPI):
@@ -14,6 +15,7 @@ class SearchAPI(FastAPI):
         search_handler: SearchHandler,
     ) -> None:
         super().__init__(lifespan=lifespan)
+        self.add_middleware(RequestLoggingMiddleware)
 
         self._user_handler = user_handler
         self._documents_handler = documents_handler

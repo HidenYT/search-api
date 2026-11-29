@@ -5,8 +5,7 @@ from qdrant_client import QdrantClient, models
 
 from search_api.db.vector.qdrant.config import QdrantSettings
 
-logging.basicConfig(level=logging.INFO)
-
+logger = logging.getLogger(__name__)
 
 def main():
     config = QdrantSettings()
@@ -21,7 +20,7 @@ def main():
     )
 
     if exists:
-        logging.info("Collection already exists")
+        logger.info("Collection already exists")
         return
 
     client.create_collection(
@@ -32,7 +31,7 @@ def main():
         )
     )
 
-    logging.info("Collection created successfully")
+    logger.info("Collection created successfully")
 
 
 if __name__ == "__main__":
