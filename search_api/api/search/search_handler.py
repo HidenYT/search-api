@@ -3,10 +3,10 @@ from http.client import BAD_REQUEST
 
 from fastapi import HTTPException
 
-from search_api.search.abstract import ISearcher
 from search_api.api.model import ClientResponse, DocumentResponse
 from search_api.api.search.model import SearchResultResponse
 from search_api.entity import SearchEntityType
+from search_api.search.abstract import ISearcher
 from search_api.search.model import SearchRequest, SearchResult
 
 logger = logging.getLogger(__name__)
@@ -24,6 +24,7 @@ class SearchHandler:
 
     @staticmethod
     def _to_response(result: SearchResult) -> SearchResultResponse:
+        entity: ClientResponse | DocumentResponse
         if result.entity_type == SearchEntityType.CLIENT:
             entity = ClientResponse(**result.entity.__dict__)
         else:
