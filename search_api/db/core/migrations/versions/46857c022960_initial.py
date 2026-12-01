@@ -1,15 +1,14 @@
 """Initial
 
 Revision ID: 46857c022960
-Revises: 
+Revises: -
 Create Date: 2026-12-01 22:55:05.559342
 
 """
 from typing import Sequence, Union
 
-from alembic import op
 import sqlalchemy as sa
-
+from alembic import op
 
 # revision identifiers, used by Alembic.
 revision: str = '46857c022960'

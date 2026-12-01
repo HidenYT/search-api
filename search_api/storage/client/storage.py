@@ -1,5 +1,6 @@
 import logging
 
+from psycopg.errors import UniqueViolation
 from sqlalchemy.exc import IntegrityError
 
 from search_api.db.core.entities import Client as DBClient
@@ -19,7 +20,9 @@ class ClientStorage(IClientStorage):
                 session.add(db_client)
                 await session.commit()
                 await session.refresh(db_client)
-        except IntegrityError:
-            raise EntityIntegrityError("IntegrityError")
+        except IntegrityError as e:
+            if isinstance(e.orig, UniqueViolation):
+                raise EntityIntegrityError("Client email is already used")
+            raise EntityIntegrityError("IntegrityError while creating user")
         logger.info("Created client with id %s", db_client.id)
         return Client(id=db_client.id, **request.__dict__)

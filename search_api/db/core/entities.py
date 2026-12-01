@@ -1,6 +1,6 @@
 from uuid import uuid4
 
-from sqlalchemy import ARRAY, String, Text
+from sqlalchemy import ARRAY, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from search_api.db.core.base import Base
