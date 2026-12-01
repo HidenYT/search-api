@@ -23,7 +23,7 @@ class SubstrSearcher(ISearcher):
                     last_name=client.last_name,
                     email=client.email,
                     description=client.description,
-                    social_links=client.social_links,
+                    social_links=[link.value for link in client.social_links],
                 )
             )
             for client in result.scalars().all()

@@ -11,5 +11,6 @@ def build_loop():
         asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
     return asyncio.new_event_loop()
 
+
 if __name__ == "__main__":
     Granian("search_api.connectors.asgi:app", interface=Interfaces.ASGI).serve()

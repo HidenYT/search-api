@@ -5,12 +5,14 @@ from search_api.db.core.base import Base
 from search_api.db.core.config import DBSettings
 from sqlalchemy import engine_from_config, pool
 
+
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
 
 db_settings = DBSettings()
-config.set_main_option("sqlalchemy.url", db_settings.url.render_as_string(hide_password=False))
+if not config.get_main_option("sqlalchemy.url"):
+    config.set_main_option("sqlalchemy.url", db_settings.url.render_as_string(hide_password=False))
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.

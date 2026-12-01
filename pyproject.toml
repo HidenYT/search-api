@@ -41,15 +41,20 @@ dev = [
 line-length = 120
 target-version = "py313"
 src = ["search_api", "tests"]
+preview = true
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "W"]
 fixable = ["ALL"]
 unfixable = []
 ignore = ["E501"]
+extend-select = ["E302"]
 
 [tool.ruff.format]
 preview = false
+
+[tool.ruff.lint.isort]
+lines-after-imports = 2
 
 [tool.mypy]
 python_version = "3.13"

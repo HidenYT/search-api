@@ -6,4 +6,3 @@ class CreateDocumentRequest:
     client_id: str
     title: str
     content: str
-

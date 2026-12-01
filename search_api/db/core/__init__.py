@@ -1,1 +1,1 @@
-from search_api.db.core.entities import Client  # noqa: F401
+import search_api.db.core.entities

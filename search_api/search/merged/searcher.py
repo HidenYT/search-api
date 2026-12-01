@@ -4,6 +4,7 @@ import logging
 from search_api.search.abstract import ISearcher
 from search_api.search.model import SearchRequest, SearchResult
 
+
 logger = logging.getLogger(__name__)
 
 

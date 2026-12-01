@@ -3,11 +3,13 @@ from search_api.db.core.entities import Client as DBClient
 from search_api.storage.client.model import CreateClientRequest
 from search_api.storage.client.storage import ClientStorage
 from sqlalchemy import select
+from sqlalchemy.orm import selectinload
 
 
 @pytest.fixture
 def storage():
     return ClientStorage()
+
 
 @pytest.mark.asyncio
 class TestClientStorage:
@@ -30,7 +32,9 @@ class TestClientStorage:
         assert created.social_links == ["tg://ivan"]
 
         result = await db_session.execute(
-            select(DBClient).where(DBClient.id == created.id)
+            select(DBClient)
+            .options(selectinload(DBClient.social_links))
+            .where(DBClient.id == created.id)
         )
         db_client = result.scalar_one_or_none()
 
@@ -40,4 +44,4 @@ class TestClientStorage:
         assert db_client.last_name == "Petrov"
         assert db_client.email == "ivan.petrov@example.com"
         assert db_client.description == "Developer"
-        assert db_client.social_links == ["tg://ivan"]
+        assert [link.value for link in db_client.social_links] == ["tg://ivan"]

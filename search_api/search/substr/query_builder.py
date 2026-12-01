@@ -1,31 +1,32 @@
-from sqlalchemy import Exists, Select, exists, func, or_, select
+from sqlalchemy import Exists, Select, exists, or_, select
+from sqlalchemy.orm import selectinload
 
-from search_api.db.core.entities import Client
+from search_api.db.core.entities import Client, SoicalLink
 from search_api.search.substr.abstract import IMatchSearchQueryBuilder
 
 
 class MatchSearchQueryBuilder(IMatchSearchQueryBuilder[Client]):
     def build(self, text: str) -> Select[Client]:
-
-        return select(Client).where(
-            or_(
-                Client.first_name.icontains(text, autoescape=True),
-                Client.last_name.icontains(text, autoescape=True),
-                Client.email.icontains(text, autoescape=True),
-                Client.description.icontains(text, autoescape=True),
-                self._build_social_links_part(text),
+        return (
+            select(Client)
+            .options(selectinload(Client.social_links)).where(
+                or_(
+                    Client.first_name.icontains(text, autoescape=True),
+                    Client.last_name.icontains(text, autoescape=True),
+                    Client.email.icontains(text, autoescape=True),
+                    Client.description.icontains(text, autoescape=True),
+                    self._build_social_links_part(text),
+                )
             )
         )
 
     @staticmethod
     def _build_social_links_part(text) -> Exists:
-        social_links = (
-            func.unnest(Client.social_links)
-            .table_valued("unnest")
-            .render_derived()
-        )
         return exists(
             select(1)
-            .select_from(social_links)
-            .where(social_links.c.unnest.icontains(text, autoescape=True))
+            .select_from(SoicalLink)
+            .where(
+                SoicalLink.client_id == Client.id,
+                SoicalLink.value.icontains(text, autoescape=True)
+            )
         )

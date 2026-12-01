@@ -5,7 +5,9 @@ from qdrant_client import QdrantClient, models
 
 from search_api.db.vector.qdrant.config import QdrantSettings
 
+
 logger = logging.getLogger(__name__)
+
 
 def main():
     config = QdrantSettings()

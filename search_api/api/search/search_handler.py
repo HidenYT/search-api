@@ -9,7 +9,9 @@ from search_api.entity import SearchEntityType
 from search_api.search.abstract import ISearcher
 from search_api.search.model import SearchRequest, SearchResult
 
+
 logger = logging.getLogger(__name__)
+
 
 class SearchHandler:
     def __init__(self, searcher: ISearcher) -> None:
