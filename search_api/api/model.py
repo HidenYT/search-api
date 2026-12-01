@@ -1,14 +1,16 @@
 from datetime import datetime
+from typing import Annotated
 
+from annotated_types import Len
 from pydantic import BaseModel, EmailStr, Field
 
 
 class ClientRequest(BaseModel):
-    first_name: str = Field(min_length=1, max_length=255)
-    last_name: str = Field(min_length=1, max_length=255)
-    email: EmailStr = Field(max_length=255)
-    description: str | None = None
-    social_links: list[str] = []
+    first_name: str = Field(min_length=1, max_length=30)
+    last_name: str = Field(min_length=1, max_length=30)
+    email: EmailStr = Field(max_length=80)
+    description: str | None = Field(None, max_length=100)
+    social_links: list[Annotated[str, Len(min_length=1, max_length=100)]] = []
 
 
 class ClientResponse(BaseModel):

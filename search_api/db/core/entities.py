@@ -10,8 +10,8 @@ class Client(Base):
     __tablename__ = "clients"
 
     id: Mapped[str] = mapped_column(primary_key=True, default=uuid4)
-    first_name: Mapped[str] = mapped_column(String(255), nullable=False)
-    last_name: Mapped[str] = mapped_column(String(255), nullable=False)
-    email: Mapped[str] = mapped_column(String(255), nullable=False, unique=True)
-    description: Mapped[str | None] = mapped_column(Text, nullable=True)
-    social_links: Mapped[list[str]] = mapped_column(ARRAY(String), nullable=False)
+    first_name: Mapped[str] = mapped_column(String(30), nullable=False)
+    last_name: Mapped[str] = mapped_column(String(30), nullable=False)
+    email: Mapped[str] = mapped_column(String(80), nullable=False, unique=True)
+    description: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    social_links: Mapped[list[str]] = mapped_column(ARRAY(String(100)), nullable=False)
