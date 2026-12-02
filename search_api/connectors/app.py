@@ -32,5 +32,5 @@ class SearchAPI(FastAPI):
 
     def _get_search_router(self) -> APIRouter:
         router = APIRouter(prefix="/search")
-        router.add_api_route("", self._search_handler.search, methods=["POST"])
+        router.add_api_route("", self._search_handler.search, methods=["GET"])
         return router
