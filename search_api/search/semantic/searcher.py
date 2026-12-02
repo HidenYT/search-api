@@ -1,3 +1,5 @@
+import logging
+
 from qdrant_client import AsyncQdrantClient
 
 from search_api.db.vector.qdrant.config import QdrantSettings
@@ -8,6 +10,8 @@ from search_api.search.model import SearchRequest, SearchResult
 from search_api.search.semantic.settings import SemanticSearcherSettings
 from search_api.storage.document.abstract import IDocumentStorage
 
+
+logger = logging.getLogger(__name__)
 
 class SemanticSearcher(ISearcher):
     def __init__(
@@ -27,6 +31,7 @@ class SemanticSearcher(ISearcher):
     async def search(self, request: SearchRequest) -> list[SearchResult]:
         embeddings = await self._embedder.embed([request.text])
         if not embeddings:
+            logger.warning("No embeddings")
             return []
 
         embedding = embeddings[0]
